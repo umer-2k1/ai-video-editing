@@ -88,8 +88,12 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
   stating path + size + count and getting a yes first. Full rule lives in
   `buildArc/AGENTS.md` — that file governs every session in this project,
   this prompt does not override it.
-- **Off-limits:** `video editing/raw videos` stays untouched. The live raw
-  footage location for this workflow is `buildArc/AI Editor/raw videos`.
+- **No off-limits paths.** Editing may read, move, and edit any video
+  location, `video editing/raw videos` included — that restriction was
+  removed so editing can actually happen. The deletion rule above still
+  applies everywhere without exception: Bin only, never a direct
+  unrecoverable delete. The live raw footage location for this workflow is
+  `buildArc/AI Editor/raw videos`.
 
 ## 5. Tools
 
