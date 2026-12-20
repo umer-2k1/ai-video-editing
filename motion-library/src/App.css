@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b0d10;
+  color: #e8e8e8;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2a2d31;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  color: #9a9a9a;
+  font-size: 13px;
+  width: 42px;
+  flex-shrink: 0;
+}
+
+.chip {
+  background: #1a1d21;
+  border: 1px solid #2f3338;
+  color: #d8d8d8;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chip-active {
+  background: #e8e8e8;
+  color: #0b0d10;
+  border-color: #e8e8e8;
+}
+
+.chip-count {
+  opacity: 0.6;
+  margin-left: 4px;
+}
+
+.summary {
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+.empty {
+  color: #9a9a9a;
+  text-align: center;
+  padding: 60px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #15171a;
+  border: 1px solid #2a2d31;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  display: block;
+}
+
+.card-body {
+  padding: 14px;
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.card-id {
+  color: #6b6b6b;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+}
+
+.card-title {
+  font-size: 16px;
+  margin: 0;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tag {
+  background: #22262b;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: #c6c6c6;
+}
+
+.tag-type {
+  background: #3a2e20;
+  color: #e3a85a;
+}
+
+.card-note {
+  font-size: 13px;
+  color: #b8b8b8;
+  margin: 0 0 10px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #7a7a7a;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.full-size {
+  font-size: 13px;
+  color: #e3a85a;
+  text-decoration: none;
+}
+
+.full-size:hover {
+  text-decoration: underline;
+}

@@ -25,11 +25,13 @@ not formal Urdu script).
 AI Editor/
   prompt.md          this file — paste me into a new session
   AGENTS.md          auto-loaded rules for Claude Code sessions run here
+  LEARNINGS.md       append-only log of corrections/preferences given so far
   assets/            downloaded assets used while editing (images, clips, news screenshots)
   raw videos/        one folder per project — THE live raw-footage location
   references/        music/, b-roll/, reels/ — inspiration only, never copied directly
   rules/             reserved for later; empty for now, prompt.md is primary
   exports/           finished renders + EXPORTS_LOG.md (upload tracker)
+  motion-library/    React app — card gallery of kept editing moments (see its README.md)
 ```
 
 Inside a `raw videos/<project>/` folder, expect any mix of:
@@ -110,6 +112,13 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
    Goal: not too AI-looking, still attractive enough to hook a viewer.
 8. **Export** — final file goes to `exports/`, with one row added to
    `exports/EXPORTS_LOG.md`.
+9. **Library capture — after export, once the user is satisfied.** Only
+   once editing is fully done and the user has confirmed they are happy
+   with the final video: ask which specific parts were the best — a
+   transition, a zoom, a caption animation, a B-roll choice, any standout
+   moment. For each one confirmed, follow `motion-library/README.md`: trim
+   just that segment, generate a thumbnail, add a card. Never add the
+   whole video, only the specific good part.
 
 ## 4. Standing rules
 
