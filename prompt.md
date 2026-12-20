@@ -32,7 +32,7 @@ AI Editor/
     analysis/        one .md per reference reel — its editing style, broken down
     STYLE_GUIDE.md   combined patterns across all reference reels
   rules/             reserved for later; empty for now, prompt.md is primary
-  exports/           one subfolder per finished video (video + captions.txt) + EXPORTS_LOG.md (upload tracker)
+  exports/           one subfolder per finished video (video, or _music + _no-music pair, + captions.txt) + EXPORTS_LOG.md (upload tracker)
   motion-library/    React app — card gallery of kept editing moments (see its README.md)
 ```
 
@@ -143,6 +143,11 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
    mixed under the voice (never louder than speech), color grade
    (hue/saturation only — enough to look good, not heavy-handed).
    Goal: not too AI-looking, still attractive enough to hook a viewer.
+   - **Background music, two versions.** Background music is on by
+     default unless `context.txt` or the user says otherwise. Whenever the
+     video has background music, render two files, not one:
+     `<name>_music.mp4` and `<name>_no-music.mp4`. SFX stays in both — only
+     the background music track differs between them.
 9. **Captions, metadata & learnings — mandatory, every video, no exception.**
    Once the user approves the final edit, before export:
    - **`captions.txt`**, saved in the project folder. Use SEO best
@@ -163,7 +168,10 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
       name as its `raw videos/` folder, with `(edit)` dropped). Put the
       final video and `captions.txt` inside that folder together — never
       a bare video file loose in `exports/`.
-    - Add one row to `exports/EXPORTS_LOG.md`.
+    - If background music was used, put both `_music.mp4` and
+      `_no-music.mp4` in that same folder — never only one.
+    - Add one row to `exports/EXPORTS_LOG.md`. Note both files in it when
+      there are two.
     - **Rename the raw project folder:** once the edit is approved and
       exported, drop `(edit)` from its name in `raw videos/`. It marked
       editing as pending; the editing is done.
