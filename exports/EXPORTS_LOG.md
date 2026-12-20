@@ -1,6 +1,8 @@
 # Exports log
 
-One row per finished export. Add a row when a file lands in this folder.
+One row per finished export. Each export is a folder here (named after the
+project), holding the final video and `captions.txt`. Add a row when one
+lands.
 
-| File | Rendered on | Platform | Uploaded? | Uploaded on | Notes |
+| Folder | Rendered on | Platform | Uploaded? | Uploaded on | Notes |
 |---|---|---|---|---|---|

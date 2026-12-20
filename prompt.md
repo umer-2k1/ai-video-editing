@@ -32,7 +32,7 @@ AI Editor/
     analysis/        one .md per reference reel — its editing style, broken down
     STYLE_GUIDE.md   combined patterns across all reference reels
   rules/             reserved for later; empty for now, prompt.md is primary
-  exports/           finished renders + EXPORTS_LOG.md (upload tracker)
+  exports/           one subfolder per finished video (video + captions.txt) + EXPORTS_LOG.md (upload tracker)
   motion-library/    React app — card gallery of kept editing moments (see its README.md)
 ```
 
@@ -46,7 +46,13 @@ Inside a `raw videos/<project>/` folder, expect any mix of:
   assuming anything.
 
 Folder name suffixes already in use: `(edit)` = editing still pending,
-`(upload)` = ready, already uploaded or queued to upload.
+`(upload)` = ready, already uploaded or queued to upload. Once a video is
+edited, approved and exported, `(edit)` gets dropped from the folder name
+— see the Export step in the pipeline.
+
+Created during editing, inside `raw videos/<project>/` (not inputs, these
+are the pipeline's own output): `transcript.md`, `captions.txt`,
+`learnings.txt`.
 
 **Adding a new reference reel.** Drop it in `references/reels/` (yt-dlp for
 downloads). Then analyze it the same way as the others: scene cuts and
@@ -137,9 +143,31 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
    mixed under the voice (never louder than speech), color grade
    (hue/saturation only — enough to look good, not heavy-handed).
    Goal: not too AI-looking, still attractive enough to hook a viewer.
-9. **Export** — final file goes to `exports/`, with one row added to
-   `exports/EXPORTS_LOG.md`.
-10. **Library capture — after export, once the user is satisfied.** Only
+9. **Captions, metadata & learnings — mandatory, every video, no exception.**
+   Once the user approves the final edit, before export:
+   - **`captions.txt`**, saved in the project folder. Use SEO best
+     practices, and run it through the Humanizer skill. No em dashes
+     anywhere in this file.
+     - **Instagram:** the caption, ready to post.
+     - **YouTube:** if it's a Short, 3 title options. Keep each one short,
+       one line. Say which one you'd pick, and why, in one short line.
+     - **YouTube description:** one SEO description.
+     - **TikTok:** reuse the Instagram caption.
+   - **`learnings.txt`**, saved in the project folder. Any correction or
+     preference given specifically while editing this video, dated. This
+     is in addition to `LEARNINGS.md` at the root, not instead of it — the
+     same line goes in both: the per-video file for this project's own
+     record, the global file so later sessions keep it.
+10. **Export.** Once editing, captions and learnings are done:
+    - Create one folder inside `exports/`, named after the project (same
+      name as its `raw videos/` folder, with `(edit)` dropped). Put the
+      final video and `captions.txt` inside that folder together — never
+      a bare video file loose in `exports/`.
+    - Add one row to `exports/EXPORTS_LOG.md`.
+    - **Rename the raw project folder:** once the edit is approved and
+      exported, drop `(edit)` from its name in `raw videos/`. It marked
+      editing as pending; the editing is done.
+11. **Library capture — after export, once the user is satisfied.** Only
    once editing is fully done and the user has confirmed they are happy
    with the final video: ask which specific parts were the best — a
    transition, a zoom, a caption animation, a B-roll choice, any standout
