@@ -1,6 +1,7 @@
 raw videos/
 assets/
-exports/
+exports/*
+!exports/EXPORTS_LOG.md
 references/
 *.mp4
 *.mov
