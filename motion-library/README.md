@@ -7,8 +7,8 @@ style reference. Not whole videos: just the specific good part.
 ## Run it
 
 ```
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 ## How a card gets added

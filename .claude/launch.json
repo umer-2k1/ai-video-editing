@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "motion-library",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "motion-library", "run", "dev"],
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "motion-library", "run", "dev"],
       "port": 5173
     }
   ]
