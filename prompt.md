@@ -217,7 +217,7 @@ reproducible recipe. That name is then how it gets asked for again later.
 - **Captions / language:** default to English captions. Hinglish is fine
   when asked for, but English is the default most of the time. Never pure
   Devanagari Hindi script, never formal Urdu script.
-- **Branding:** brand colors live in `buildArc/branding/BuildArc_Brand_Kit`.
+- **Branding:** brand colors and assets live in `branding/` (copy of the BuildArc brand kit, kept inside this folder so the project can read it).
   Do not apply them the same way every time — vary the look, avoid making
   every video feel identical.
 - **Editing intensity:** good color grading and clean cuts, not heavy

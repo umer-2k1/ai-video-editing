@@ -1,5 +1,6 @@
 raw videos/
 assets/
+branding/
 exports/*
 !exports/EXPORTS_LOG.md
 references/*
