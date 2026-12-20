@@ -151,6 +151,8 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
 - **FFmpeg** — sync, cut, color grade, final render.
 - **Node** — already set up, backs the above tools.
 
-## 6. Learnings (append-only — never delete a line, only add)
+## 6. Learnings
 
-<!-- Add one dated line per lesson/correction below this line. -->
+Moved to a separate file: `LEARNINGS.md`, in this same folder — append-only,
+never edited here. When backing this up for a new account or session,
+paste both files, not just this one.
