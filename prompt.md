@@ -88,6 +88,11 @@ reproducible recipe. That name is then how it gets asked for again later.
 3. **Draft transcript** — transcribe the synced video in full, with
    timestamps, before cutting anything. Save as `transcript.md` next to the
    footage, editable by hand.
+   - Command (local, no upload): `~/.venvs/fw/bin/python -I tools/transcribe.py
+     <synced.mp4> --model large-v3 --lang <en|ur|auto> --out <project folder>`.
+     Use `--model medium.en --lang en` only for quick English-only passes.
+     Writes `<name>.transcribe.json` and `.txt`; build `transcript.md` from them.
+     The script defaults to `--lang ur`, so always pass `--lang` explicitly.
 4. **Clean — approval gate, human-in-the-loop.** This step always needs a
    human to watch and approve — never auto-finish it.
    - Build a table from the draft transcript: one row per filler word, dead
