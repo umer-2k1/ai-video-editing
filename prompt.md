@@ -71,17 +71,36 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
    - Only on explicit approval: finalize as `<name>_clean.mp4`, update
      `transcript.md` to match, and delete the intermediate preview files
      to the Bin (never direct, per the deletion rule).
-4. **Assets** — gather what the video needs: b-roll, copyright-free music
-   (Pixabay), reference clips (Pinterest, yt-dlp), news/GitHub screenshots.
-   Do not download anything yet — collect candidates with source + size,
-   present the whole list at the storyboard step (step 6), approve as one
-   batch there.
-5. **Storyboard** — lay out every frame: animation, caption look, B-roll/
-   A-roll pacing, face framing, zoom/zoom-out timing. Save as
-   `STORYBOARD_<name>.png` or `.md`.
-6. **STOP — approval gate.** Nothing downloads, nothing renders, past this
-   point without an explicit yes. Review the storyboard, ask for changes,
-   re-approve.
+4. **Assets — no approval gate here, use judgment.** B-roll, music, and
+   reference clips/screenshots are not needed on every video. This step
+   does not stop to ask — decide by analysis, surface the decision later.
+   - Check `context.txt` / whatever was said at the start of the prompt
+     first. Stated preferences (wants music, has a reference clip, etc.)
+     always win.
+   - Where nothing was stated, analyze the clean video and transcript
+     (tone, pacing, topic) and decide what would actually help — do not
+     stop to ask here.
+   - Collect candidates only for what was decided — source + size, nothing
+     downloaded yet. The decision and the candidate list both get shown,
+     not asked, at the approval gate (step 6) — that is where the user can
+     correct a wrong call, remove something, or add something missed.
+5. **Storyboard — the full scenario, timestamped.** This is how the user
+   sees the whole video before a single frame is rendered. Not just a few
+   sample frames — the complete timeline, so the whole video can be
+   grasped from the storyboard alone.
+   - Save `STORYBOARD_<name>.md`: one row per segment, columns = timestamp,
+     what's on screen (A-roll/B-roll/screen recording), caption text +
+     style, animation/zoom/pan, asset used (if any).
+   - Save `STORYBOARD_<name>.png` alongside it: a visual mockup of key
+     frames, for a look at the actual design (fonts, colors, framing).
+   - Both together = the full plan. Neither alone is enough.
+6. **STOP — approval gate, human-in-the-loop.** Show the storyboard (table
+   + visual mockup) and the batched asset list together. Nothing
+   downloads, nothing renders, past this point without an explicit yes.
+   - The user reviews, then either approves, or asks for specific changes.
+   - On a change request: revise the storyboard and/or asset list, show
+     the updated version again. Repeat until approved — no round limit,
+     same loop as the Clean step.
 7. **Render** — FFmpeg + Hyperframes (motion graphics/overlays), color
    grade (hue/saturation only — enough to look good, not heavy-handed).
    Goal: not too AI-looking, still attractive enough to hook a viewer.
