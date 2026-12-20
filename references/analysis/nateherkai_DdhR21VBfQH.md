@@ -1,6 +1,6 @@
 # Nate Herk — DdhR21VBfQH
 
-- Source: `references/reels/Video_by_nateherkai [DdhR21VBfQH].mp4`
+- Source: `references/reels/nateherkai_DdhR21VBfQH.mp4`
 - Duration 64.2s · 30 fps · 1080x1920 · 14 detected cuts · 13.1 cuts/min · average shot 4.3s
 - One-line summary: an English "explain X in under 60s" AI-tool explainer. A selfie talking head opens and closes it. The middle is mostly a phone filming his monitor during a live demo.
 

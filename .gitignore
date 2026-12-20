@@ -5,6 +5,7 @@ exports/*
 references/*
 !references/analysis/
 !references/STYLE_GUIDE.md
+!references/TECHNIQUES.md
 *.mp4
 *.mov
 *.MOV

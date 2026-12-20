@@ -1,6 +1,6 @@
 # nick_saraev — Dd9gsWCTDFE
 
-- Source: `references/reels/Video_by_nick_saraev [Dd9gsWCTDFE].mp4`
+- Source: `references/reels/nick-saraev_Dd9gsWCTDFE.mp4`
 - Duration 30.9s · 30 fps · 1080×1920 · 10 detected cuts · 19.4 cuts/min · average shot 2.8s
   - Note: the scene detector undercounts. Many changes happen inside white-background graphics (code typing, label swaps). Real visual changes are closer to one every 1–1.5s.
 - One-line summary: a fast "free tool" news reel. Talking head plus animated UI graphics, ending in a comment-keyword CTA.

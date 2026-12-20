@@ -1,6 +1,6 @@
 # nateherkai — DgstiP4h5Lv
 
-- Source: `references/reels/Video_by_nateherkai [DgstiP4h5Lv].mp4`
+- Source: `references/reels/nateherkai_DgstiP4h5Lv.mp4`
 - Duration 74.6 s · 29.97 fps · 6 detected cuts · 4.8 cuts/min · average shot 10.7 s
 - One-line summary: AI news explainer ("Nano Banana 3 dropped"). A phone films the creator's monitor. The voice explains the official announcement page. A short face-cam CTA closes it.
 

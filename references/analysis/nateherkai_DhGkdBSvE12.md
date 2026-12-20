@@ -1,6 +1,6 @@
 # nateherkai — DhGkdBSvE12
 
-- Source: `references/reels/Video_by_nateherkai [DhGkdBSvE12].mp4`
+- Source: `references/reels/nateherkai_DhGkdBSvE12.mp4`
 - Duration 67.6 s · 30 fps · 31 detected cuts (5 of them fall inside 63.17–63.37 s, one flash/glitch transition, so about 27 real cuts) · about 27 cuts/min · average shot about 2.1 s
 - One-line summary: an AI product test reel ("GPT Live 1.2"). A talking head plus fast proof clips of the creator testing the feature, with designed data cards and a comment-keyword CTA.
 

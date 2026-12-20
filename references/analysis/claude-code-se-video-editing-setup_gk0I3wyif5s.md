@@ -1,12 +1,17 @@
 # DrTechTrick — gk0I3wyif5s
 
-- Source: `references/reels/Claude_Code_se_Video_Editing_Setup_Step_by_Step [gk0I3wyif5s].mp4`
+- Source: `references/reels/claude-code-se-video-editing-setup_gk0I3wyif5s.mp4`
 - Duration 103.9s · 30 fps · 1080x1920 · 8 detected cuts · 4.6 cuts/min · average shot 11.5s
   - The low cut count is misleading. The layout stays the same (split screen), so the scene detector misses most changes. The top panel changes every 1–3s.
 - One-line summary: Hinglish talking-head tutorial ("Making Claude Easy" episode 2). A split screen with animated, rebuilt UI mockups explains a step-by-step Claude Code video-editing setup.
 
 ## Hook (0–3s)
-- 0.0s: the creator appears as a white cut-out silhouette on a dark background. Then the real footage reveals him (a matte flash reveal).
+- 0.0s: the real shot starts (him mid-gesture, red mic, dark curtain). At
+  0.04s and again at 0.16s, a single frame cuts to a solid white silhouette
+  cut-out of the same pose on black, each lasting one frame (~0.04s), then
+  cuts straight back to the real shot. It reads as a quick double strobe,
+  not a slow reveal or a crossfade. Cataloged as a reusable technique: see
+  `references/TECHNIQUES.md` → "Silhouette strobe-flash intro".
 - 0.5s: medium shot. He sits in front of a dark blue curtain with a red podcast mic in the foreground.
 - 0.75s: the screen splits. The top half shows a wall of other creators' Claude reel thumbnails. The title "Everyone Using ✳ Claude," appears with a blue highlight bar: "But Nobody Tells Setup".
 - Spoken line: "Claude se sabhi video editing kar rahe hain, even ki main khud bhi. Par iska best setup koi bhi nahi bata…"
@@ -53,7 +58,7 @@
 - Probably mouse-click SFX on every cursor click, and pops or ticks as check marks land.
 - Probably a whoosh on the panel changes and on the episode card.
 - Possibly a ticking clock under the "60 seconds" card.
-- VFX: the white silhouette matte reveal at 0s, soft drop shadows on the UI cards, and a slight glow on the timer ring.
+- VFX: the silhouette strobe-flash at 0.04s/0.16s (see Hook), soft drop shadows on the UI cards, and a slight glow on the timer ring.
 
 ## Colour & look
 - The bottom is cool and dark: navy curtain, warm skin, red mic as the accent.

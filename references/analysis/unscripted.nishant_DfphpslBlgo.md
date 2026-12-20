@@ -1,6 +1,6 @@
 # unscripted.nishant — DfphpslBlgo
 
-- Source: `references/reels/Video_by_unscripted.nishant [DfphpslBlgo].mp4`
+- Source: `references/reels/unscripted.nishant_DfphpslBlgo.mp4`
 - Duration 97.5s · 25 fps · 4 hard cuts (8.7s, 51.1s, 69.2s, 86.4s) ·
   2.5 cuts/min · average shot 19.5s
   - Like the nishantchahar.ai reel (same presenter), the low cut count hides

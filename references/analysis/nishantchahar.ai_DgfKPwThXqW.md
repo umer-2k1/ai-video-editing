@@ -1,6 +1,6 @@
 # nishantchahar.ai — DgfKPwThXqW
 
-- Source: `references/reels/Video_by_nishantchahar.ai [DgfKPwThXqW].mp4`
+- Source: `references/reels/nishantchahar.ai_DgfKPwThXqW.mp4`
 - Duration 43.2s · 30 fps · 1 hard cut (at 5.4s) · 1.4 cuts/min · average shot 21.6s
   - The low cut count is misleading. After 5.4s the reel is one continuous
     motion-graphics animation. The picture changes every 1–2s through

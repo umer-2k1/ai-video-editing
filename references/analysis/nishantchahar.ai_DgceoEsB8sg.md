@@ -1,6 +1,6 @@
 # nishantchahar.ai — DgceoEsB8sg
 
-- Source: `references/reels/Video_by_nishantchahar.ai [DgceoEsB8sg].mp4`
+- Source: `references/reels/nishantchahar.ai_DgceoEsB8sg.mp4`
 - Duration 64.9s · 30 fps · 1080x1920 (9:16) · 1 hard cut detected (30.6s) · 0.9 cuts/min · average shot 32.5s
   - Note: the detector misses almost everything here. The middle is one continuous white motion-graphics canvas, and the cards animate in place instead of cutting. Real visual change rate: a new card or state about every 2s.
 - One-line summary: a "top 9 fastest-growing GitHub repos" listicle. It is almost fully motion graphics with a face only at the start and end, and it uses data cards, progress dots, and karaoke captions with orange keyword boxes.

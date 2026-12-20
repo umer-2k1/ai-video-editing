@@ -1,6 +1,6 @@
 # nick_saraev — DhGAIhSh5Pq
 
-- Source: `references/reels/Video_by_nick_saraev [DhGAIhSh5Pq].mp4`
+- Source: `references/reels/nick-saraev_DhGAIhSh5Pq.mp4`
 - Duration 31.2s · 30 fps · 1080x1920 (9:16) · 6 hard cuts detected · 11.6 cuts/min · average shot 4.5s
   - Note: the detector counts only full-frame changes. The face card stays on screen, so it misses the top graphic swaps. The top graphic changes about every 1.5–2s (about 30 visual changes per minute).
 - One-line summary: a fast tool-news explainer ("someone open-sourced X, it's free"). It uses a fixed top-graphic / bottom-face layout, illustrated UI mock-ups, and a comment-keyword CTA.

@@ -31,6 +31,7 @@ AI Editor/
   references/        music/, b-roll/, reels/ — inspiration only, never copied directly
     analysis/        one .md per reference reel — its editing style, broken down
     STYLE_GUIDE.md   combined patterns across all reference reels
+    TECHNIQUES.md    named, reusable single moves ("use the X flash")
   rules/             reserved for later; empty for now, prompt.md is primary
   exports/           one subfolder per finished video (video, or _music + _no-music pair, + captions.txt) + EXPORTS_LOG.md (upload tracker)
   motion-library/    React app — card gallery of kept editing moments (see its README.md)
@@ -54,14 +55,22 @@ Created during editing, inside `raw videos/<project>/` (not inputs, these
 are the pipeline's own output): `transcript.md`, `captions.txt`,
 `learnings.txt`.
 
-**Adding a new reference reel.** Drop it in `references/reels/` (yt-dlp for
-downloads). Then analyze it the same way as the others: scene cuts and
-pacing (ffmpeg), frame sheets (every 2s, plus the first 3s close up),
-transcript (local Whisper). Write `references/analysis/<creator>_<id>.md`
-with the same sections as the existing files, then update
-`references/STYLE_GUIDE.md` if the new reel adds or changes a pattern.
-Intermediate files (frames, transcripts) go to a scratch folder, not into
-`references/`.
+**Adding a new reference reel.** Drop it in `references/reels/`, named
+`<creator>_<id>.mp4` (yt-dlp for downloads). Then analyze it the same way
+as the others: scene cuts and pacing (ffmpeg), frame sheets (every 2s,
+plus the first 3s close up at higher fps), transcript (local Whisper).
+Write `references/analysis/<creator>_<id>.md` with the same sections as
+the existing files, then update `references/STYLE_GUIDE.md` if the new
+reel adds or changes a pattern. Intermediate files (frames, transcripts)
+go to a scratch folder, not into `references/`.
+
+**Naming a single technique.** When a specific moment in a reel is called
+out as "I like this one, use it" — a transition, a flash, a prop gag, any
+one move — do not just leave it buried in the analysis file. Check the
+actual audio for a sound effect (measure the energy, do not guess from the
+picture alone), then add a named entry to `references/TECHNIQUES.md`: what
+it looks like, exact timestamps, the SFX if one is confirmed, and a
+reproducible recipe. That name is then how it gets asked for again later.
 
 ## 3. The pipeline (per project)
 
@@ -112,7 +121,9 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
      correct a wrong call, remove something, or add something missed.
 6. **SFX & VFX — no approval gate here, use judgment.** Analyze the clean
    video (and the matching style in `references/STYLE_GUIDE.md`) to decide
-   where sound effects and visual effects would actually help.
+   where sound effects and visual effects would actually help. Check
+   `references/TECHNIQUES.md` for a named technique that fits this moment
+   — and when `context.txt` or the user names one directly, use that one.
    - SFX examples: whoosh on a transition, pop/click when text lands, riser
      before a reveal, impact on a punchline, subtle UI clicks over a screen
      recording.

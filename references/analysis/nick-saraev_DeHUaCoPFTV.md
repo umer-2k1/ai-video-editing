@@ -1,6 +1,6 @@
 # nick_saraev — DeHUaCoPFTV
 
-- Source: `references/reels/Video_by_nick_saraev [DeHUaCoPFTV].mp4`
+- Source: `references/reels/nick-saraev_DeHUaCoPFTV.mp4`
 - Duration 40.6s · 30 fps · 1080×1920 · 15 detected cuts · 22.1 cuts/min · average shot 2.5s
   - Note: in-graphic changes (logo morph, mascot hat, pill text) are not counted as cuts. Real visual change rate is about one per 1–1.5s.
 - One-line summary: an "Anthropic just dropped X" news reel. Talking head, brand-style motion graphics, role-by-role examples, comment-keyword CTA.
