@@ -147,6 +147,12 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
 - **Wispr Flow** — transcription (also: the local `/watch` skill can do
   scene/pacing/hook analysis on reference reels once a Whisper API key is
   set in `~/.config/watch/.env`).
+- **Local Whisper (faster-whisper), already downloaded:**
+  - large-v3 (2.9 GB, main model):
+    `~/.cache/huggingface/hub/models--Systran--faster-whisper-large-v3`
+  - medium.en (1.5 GB, English only):
+    `~/.cache/huggingface/hub/models--Systran--faster-whisper-medium.en`
+  - Python that runs them: `~/.venvs/fw/bin/python`
 - **Hyperframes** — motion graphics, overlays, titles.
 - **FFmpeg** — sync, cut, color grade, final render.
 - **Node** — already set up, backs the above tools.
