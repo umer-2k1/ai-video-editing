@@ -50,10 +50,16 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
    `<name>_synced.mp4`. Expensive to redo (manual offset + drift correction)
    — never delete a `_synced.mp4` to save space, re-encode only with
    explicit approval.
-2. **Clean** — cut filler words, dead pauses, pick the best retake when a
-   line was said more than once. Output: `<name>_clean.mp4`.
-3. **Transcript** — write `transcript.md` next to the footage: full text,
-   editable, so it can be corrected by hand and re-read by Claude later.
+2. **Draft transcript** — transcribe the synced video in full, with
+   timestamps, before cutting anything. Save as `transcript.md` next to the
+   footage, editable by hand.
+3. **Clean — approval gate.** Using the draft transcript, list every filler
+   word, dead pause, and repeated take as: timestamp, the line itself, and
+   a recommendation (keep / cut, and for a repeated line, which take to
+   keep and why). Show this whole list to the user first. **Do not cut
+   anything before it is approved.** Once approved, cut exactly what was
+   approved — nothing more. Output: `<name>_clean.mp4`, and `transcript.md`
+   updated to match the final cut.
 4. **Assets** — gather what the video needs: b-roll, copyright-free music
    (Pixabay), reference clips (Pinterest, yt-dlp), news/GitHub screenshots.
    Do not download anything yet — collect candidates with source + size,
