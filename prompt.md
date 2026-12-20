@@ -113,6 +113,9 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
 
 ## 4. Standing rules
 
+- **Aspect ratio:** reels default to 9:16 vertical — this is the standard.
+  Rare long-form uploads may use a different ratio; confirm the target
+  platform before the storyboard step if the project is not a reel.
 - **Captions / language:** default to English captions. Hinglish is fine
   when asked for, but English is the default most of the time. Never pure
   Devanagari Hindi script, never formal Urdu script.
