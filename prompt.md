@@ -65,14 +65,21 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
 
 ## 3. The pipeline (per project)
 
-1. **Sync** — align phone/camera video with external mic audio. Output:
+1. **Read `context.txt` first — every project, before anything else.**
+   Check the project's `raw videos/<project>/` folder for `context.txt`
+   before doing anything else. It is optional and will not always be
+   there, but when it is, read it in full before starting step 2. It can
+   hold preferences, a reference to copy the style of, or any other
+   instruction for that specific video — and it always wins over a default
+   or a guess made anywhere else in this pipeline.
+2. **Sync** — align phone/camera video with external mic audio. Output:
    `<name>_synced.mp4`. Expensive to redo (manual offset + drift correction)
    — never delete a `_synced.mp4` to save space, re-encode only with
    explicit approval.
-2. **Draft transcript** — transcribe the synced video in full, with
+3. **Draft transcript** — transcribe the synced video in full, with
    timestamps, before cutting anything. Save as `transcript.md` next to the
    footage, editable by hand.
-3. **Clean — approval gate, human-in-the-loop.** This step always needs a
+4. **Clean — approval gate, human-in-the-loop.** This step always needs a
    human to watch and approve — never auto-finish it.
    - Build a table from the draft transcript: one row per filler word, dead
      pause, or repeated take — columns: timestamp, the line itself, cut or
@@ -90,20 +97,20 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
    - Only on explicit approval: finalize as `<name>_clean.mp4`, update
      `transcript.md` to match, and delete the intermediate preview files
      to the Bin (never direct, per the deletion rule).
-4. **Assets — no approval gate here, use judgment.** B-roll, music, and
+5. **Assets — no approval gate here, use judgment.** B-roll, music, and
    reference clips/screenshots are not needed on every video. This step
    does not stop to ask — decide by analysis, surface the decision later.
-   - Check `context.txt` / whatever was said at the start of the prompt
-     first. Stated preferences (wants music, has a reference clip, etc.)
-     always win.
+   - Use whatever `context.txt` said (step 1) or whatever was said at the
+     start of the prompt first. Stated preferences (wants music, has a
+     reference clip, etc.) always win.
    - Where nothing was stated, analyze the clean video and transcript
      (tone, pacing, topic) and decide what would actually help — do not
      stop to ask here.
    - Collect candidates only for what was decided — source + size, nothing
      downloaded yet. The decision and the candidate list both get shown,
-     not asked, at the approval gate (step 7) — that is where the user can
+     not asked, at the approval gate (step 8) — that is where the user can
      correct a wrong call, remove something, or add something missed.
-5. **SFX & VFX — no approval gate here, use judgment.** Analyze the clean
+6. **SFX & VFX — no approval gate here, use judgment.** Analyze the clean
    video (and the matching style in `references/STYLE_GUIDE.md`) to decide
    where sound effects and visual effects would actually help.
    - SFX examples: whoosh on a transition, pop/click when text lands, riser
@@ -115,8 +122,8 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
      for it — not on every cut.
    - SFX must be copyright-free (Pixabay sound effects or similar). Collect
      candidates only — source + size, nothing downloaded yet. They join
-     the batched asset list at the approval gate (step 7).
-6. **Storyboard — the full scenario, timestamped.** This is how the user
+     the batched asset list at the approval gate (step 8).
+7. **Storyboard — the full scenario, timestamped.** This is how the user
    sees the whole video before a single frame is rendered. Not just a few
    sample frames — the complete timeline, so the whole video can be
    grasped from the storyboard alone. Base caption, layout and motion
@@ -130,7 +137,7 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
      flat image version, for a quick look without opening the file. Export
      it from the HTML, do not design it separately.
    - The HTML is the source of truth; the PNG is just its snapshot.
-7. **STOP — approval gate, human-in-the-loop.** Show the storyboard (open
+8. **STOP — approval gate, human-in-the-loop.** Show the storyboard (open
    the HTML, PNG snapshot alongside) and the batched asset list (including
    SFX) together.
    Nothing downloads, nothing renders, past this point without an
@@ -139,7 +146,7 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
    - On a change request: revise the storyboard and/or asset list, show
      the updated version again. Repeat until approved — no round limit,
      same loop as the Clean step.
-8. **Render** — FFmpeg + Hyperframes (motion graphics/overlays/VFX), SFX
+9. **Render** — FFmpeg + Hyperframes (motion graphics/overlays/VFX), SFX
    mixed under the voice (never louder than speech), color grade
    (hue/saturation only — enough to look good, not heavy-handed).
    Goal: not too AI-looking, still attractive enough to hook a viewer.
@@ -148,7 +155,7 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
      video has background music, render two files, not one:
      `<name>_music.mp4` and `<name>_no-music.mp4`. SFX stays in both — only
      the background music track differs between them.
-9. **Captions, metadata & learnings — mandatory, every video, no exception.**
+10. **Captions, metadata & learnings — mandatory, every video, no exception.**
    Once the user approves the final edit, before export:
    - **`captions.txt`**, saved in the project folder. Use SEO best
      practices, and run it through the Humanizer skill. No em dashes
@@ -163,7 +170,7 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
      is in addition to `LEARNINGS.md` at the root, not instead of it — the
      same line goes in both: the per-video file for this project's own
      record, the global file so later sessions keep it.
-10. **Export.** Once editing, captions and learnings are done:
+11. **Export.** Once editing, captions and learnings are done:
     - Create one folder inside `exports/`, named after the project (same
       name as its `raw videos/` folder, with `(edit)` dropped). Put the
       final video and `captions.txt` inside that folder together — never
@@ -175,7 +182,7 @@ Intermediate files (frames, transcripts) go to a scratch folder, not into
     - **Rename the raw project folder:** once the edit is approved and
       exported, drop `(edit)` from its name in `raw videos/`. It marked
       editing as pending; the editing is done.
-11. **Library capture — after export, once the user is satisfied.** Only
+12. **Library capture — after export, once the user is satisfied.** Only
    once editing is fully done and the user has confirmed they are happy
    with the final video: ask which specific parts were the best — a
    transition, a zoom, a caption animation, a B-roll choice, any standout
