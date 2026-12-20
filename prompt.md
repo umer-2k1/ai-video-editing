@@ -53,13 +53,24 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
 2. **Draft transcript** — transcribe the synced video in full, with
    timestamps, before cutting anything. Save as `transcript.md` next to the
    footage, editable by hand.
-3. **Clean — approval gate.** Using the draft transcript, list every filler
-   word, dead pause, and repeated take as: timestamp, the line itself, and
-   a recommendation (keep / cut, and for a repeated line, which take to
-   keep and why). Show this whole list to the user first. **Do not cut
-   anything before it is approved.** Once approved, cut exactly what was
-   approved — nothing more. Output: `<name>_clean.mp4`, and `transcript.md`
-   updated to match the final cut.
+3. **Clean — approval gate, human-in-the-loop.** This step always needs a
+   human to watch and approve — never auto-finish it.
+   - Build a table from the draft transcript: one row per filler word, dead
+     pause, or repeated take — columns: timestamp, the line itself, cut or
+     keep, and for a repeated line, which take and why.
+   - Render a **preview cut**: the video with only the suggested cuts
+     applied (a draft, not the final edit) — e.g. `<name>_preview-v1.mp4`.
+     A table alone is not enough; the user needs to watch and listen to
+     the actual result before deciding.
+   - Show the table and the preview cut together. Nothing is final yet.
+   - The user watches, then either approves, or asks for changes and says
+     exactly what to change.
+   - On a change request: update the cut list, render a new preview
+     (`_preview-v2.mp4`, and so on), show the updated table + new preview
+     again. Repeat until the user approves — no limit on rounds.
+   - Only on explicit approval: finalize as `<name>_clean.mp4`, update
+     `transcript.md` to match, and delete the intermediate preview files
+     to the Bin (never direct, per the deletion rule).
 4. **Assets** — gather what the video needs: b-roll, copyright-free music
    (Pixabay), reference clips (Pinterest, yt-dlp), news/GitHub screenshots.
    Do not download anything yet — collect candidates with source + size,
