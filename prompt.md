@@ -121,6 +121,9 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
   every video feel identical.
 - **Editing intensity:** good color grading and clean cuts, not heavy
   AI-style effects. The video should still look shot by a person.
+  Transitions and after-effects are fine where the cut actually calls for
+  one (a hook, a scene change, a beat drop) — use them, just not on every
+  single cut.
 - **Assets:** copyright-free music only (Pixabay or similar). B-roll
   references come from Pinterest / the `references/` folder for inspiration
   — never copy a reference 1:1, use it as a style guide only.
