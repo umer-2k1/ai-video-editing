@@ -21,6 +21,7 @@ Last updated: 2026-12-20. It covers 10 reels.
 | nishantchahar.ai_DgceoEsB8sg | Listicle | 0.9 (animated) | Progress dots + one data card per item |
 | nishantchahar.ai_DgfKPwThXqW | How-to explainer | 1.4 (animated) | Face for 5s, then animated checklist |
 | unscripted.nishant_DfphpslBlgo | Story explainer | ~2.5 (animated) | Timeline ruler; torn-paper hook words |
+| adamgodigital_DfcJAwUxqjB | Product demo (UI screen-recording) | ~10.3 | Halftone-paper cutout card; "comment X and I'll send" CTA |
 
 The cuts/min numbers count hard cuts only. The animated reels have few
 hard cuts, but a new element appears every 1–2s.
