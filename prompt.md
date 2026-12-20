@@ -166,6 +166,14 @@ reproducible recipe. That name is then how it gets asked for again later.
      video has background music, render two files, not one:
      `<name>_music.mp4` and `<name>_no-music.mp4`. SFX stays in both — only
      the background music track differs between them.
+   - **Optional overlay pass: Adam Digital `/effects` skill (talking-head
+     only).** Use only for a talking-head video, and only when the approved
+     storyboard asks for an effect this skill covers. It is trial-installed at
+     `/tmp/reel-effects-trial`. The user runs its commands; Claude does not
+     execute its code. Source audited, not run: https://github.com/adamgodigital/claude-reel-effects.
+     Render its output as a separate file (`<name>_fx.mp4`) so the base
+     `_music` / `_no-music` pair is never overwritten. Check the output
+     before export, same as any render.
 10. **Captions, metadata & learnings — mandatory, every video, no exception.**
    Once the user approves the final edit, before export:
    - **`captions.txt`**, saved in the project folder. Use SEO best
