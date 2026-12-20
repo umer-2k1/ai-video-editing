@@ -2,7 +2,9 @@ raw videos/
 assets/
 exports/*
 !exports/EXPORTS_LOG.md
-references/
+references/*
+!references/analysis/
+!references/STYLE_GUIDE.md
 *.mp4
 *.mov
 *.MOV

@@ -29,6 +29,8 @@ AI Editor/
   assets/            downloaded assets used while editing (images, clips, news screenshots)
   raw videos/        one folder per project — THE live raw-footage location
   references/        music/, b-roll/, reels/ — inspiration only, never copied directly
+    analysis/        one .md per reference reel — its editing style, broken down
+    STYLE_GUIDE.md   combined patterns across all reference reels
   rules/             reserved for later; empty for now, prompt.md is primary
   exports/           finished renders + EXPORTS_LOG.md (upload tracker)
   motion-library/    React app — card gallery of kept editing moments (see its README.md)
@@ -45,6 +47,15 @@ Inside a `raw videos/<project>/` folder, expect any mix of:
 
 Folder name suffixes already in use: `(edit)` = editing still pending,
 `(upload)` = ready, already uploaded or queued to upload.
+
+**Adding a new reference reel.** Drop it in `references/reels/` (yt-dlp for
+downloads). Then analyze it the same way as the others: scene cuts and
+pacing (ffmpeg), frame sheets (every 2s, plus the first 3s close up),
+transcript (local Whisper). Write `references/analysis/<creator>_<id>.md`
+with the same sections as the existing files, then update
+`references/STYLE_GUIDE.md` if the new reel adds or changes a pattern.
+Intermediate files (frames, transcripts) go to a scratch folder, not into
+`references/`.
 
 ## 3. The pipeline (per project)
 
@@ -84,35 +95,51 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
      stop to ask here.
    - Collect candidates only for what was decided — source + size, nothing
      downloaded yet. The decision and the candidate list both get shown,
-     not asked, at the approval gate (step 6) — that is where the user can
+     not asked, at the approval gate (step 7) — that is where the user can
      correct a wrong call, remove something, or add something missed.
-5. **Storyboard — the full scenario, timestamped.** This is how the user
+5. **SFX & VFX — no approval gate here, use judgment.** Analyze the clean
+   video (and the matching style in `references/STYLE_GUIDE.md`) to decide
+   where sound effects and visual effects would actually help.
+   - SFX examples: whoosh on a transition, pop/click when text lands, riser
+     before a reveal, impact on a punchline, subtle UI clicks over a screen
+     recording.
+   - VFX examples: zoom punch, camera shake on an impact, glow or light
+     leak, blur-in, highlight/circle on screen-recording details.
+   - Pin each one to a timestamp and a reason. Only where the moment calls
+     for it — not on every cut.
+   - SFX must be copyright-free (Pixabay sound effects or similar). Collect
+     candidates only — source + size, nothing downloaded yet. They join
+     the batched asset list at the approval gate (step 7).
+6. **Storyboard — the full scenario, timestamped.** This is how the user
    sees the whole video before a single frame is rendered. Not just a few
    sample frames — the complete timeline, so the whole video can be
-   grasped from the storyboard alone.
+   grasped from the storyboard alone. Base caption, layout and motion
+   choices on `references/STYLE_GUIDE.md` (and `context.txt`, which wins).
    - **Primary format: `STORYBOARD_<name>.html`.** A real page, viewable in
      a browser — the timeline laid out visually, segment by segment:
      timestamp, what's on screen (A-roll/B-roll/screen recording), caption
-     text + style shown as it will look, animation/zoom/pan noted, asset
-     used (if any). Visual, not a plain table of text.
+     text + style shown as it will look, animation/zoom/pan noted, SFX/VFX
+     at that moment, asset used (if any). Visual, not a plain table of text.
    - **`STORYBOARD_<name>.png`: an exported snapshot of that HTML** — a
      flat image version, for a quick look without opening the file. Export
      it from the HTML, do not design it separately.
    - The HTML is the source of truth; the PNG is just its snapshot.
-6. **STOP — approval gate, human-in-the-loop.** Show the storyboard (open
-   the HTML, PNG snapshot alongside) and the batched asset list together.
+7. **STOP — approval gate, human-in-the-loop.** Show the storyboard (open
+   the HTML, PNG snapshot alongside) and the batched asset list (including
+   SFX) together.
    Nothing downloads, nothing renders, past this point without an
    explicit yes.
    - The user reviews, then either approves, or asks for specific changes.
    - On a change request: revise the storyboard and/or asset list, show
      the updated version again. Repeat until approved — no round limit,
      same loop as the Clean step.
-7. **Render** — FFmpeg + Hyperframes (motion graphics/overlays), color
-   grade (hue/saturation only — enough to look good, not heavy-handed).
+8. **Render** — FFmpeg + Hyperframes (motion graphics/overlays/VFX), SFX
+   mixed under the voice (never louder than speech), color grade
+   (hue/saturation only — enough to look good, not heavy-handed).
    Goal: not too AI-looking, still attractive enough to hook a viewer.
-8. **Export** — final file goes to `exports/`, with one row added to
+9. **Export** — final file goes to `exports/`, with one row added to
    `exports/EXPORTS_LOG.md`.
-9. **Library capture — after export, once the user is satisfied.** Only
+10. **Library capture — after export, once the user is satisfied.** Only
    once editing is fully done and the user has confirmed they are happy
    with the final video: ask which specific parts were the best — a
    transition, a zoom, a caption animation, a B-roll choice, any standout
