@@ -88,15 +88,19 @@ Folder name suffixes already in use: `(edit)` = editing still pending,
    sees the whole video before a single frame is rendered. Not just a few
    sample frames — the complete timeline, so the whole video can be
    grasped from the storyboard alone.
-   - Save `STORYBOARD_<name>.md`: one row per segment, columns = timestamp,
-     what's on screen (A-roll/B-roll/screen recording), caption text +
-     style, animation/zoom/pan, asset used (if any).
-   - Save `STORYBOARD_<name>.png` alongside it: a visual mockup of key
-     frames, for a look at the actual design (fonts, colors, framing).
-   - Both together = the full plan. Neither alone is enough.
-6. **STOP — approval gate, human-in-the-loop.** Show the storyboard (table
-   + visual mockup) and the batched asset list together. Nothing
-   downloads, nothing renders, past this point without an explicit yes.
+   - **Primary format: `STORYBOARD_<name>.html`.** A real page, viewable in
+     a browser — the timeline laid out visually, segment by segment:
+     timestamp, what's on screen (A-roll/B-roll/screen recording), caption
+     text + style shown as it will look, animation/zoom/pan noted, asset
+     used (if any). Visual, not a plain table of text.
+   - **`STORYBOARD_<name>.png`: an exported snapshot of that HTML** — a
+     flat image version, for a quick look without opening the file. Export
+     it from the HTML, do not design it separately.
+   - The HTML is the source of truth; the PNG is just its snapshot.
+6. **STOP — approval gate, human-in-the-loop.** Show the storyboard (open
+   the HTML, PNG snapshot alongside) and the batched asset list together.
+   Nothing downloads, nothing renders, past this point without an
+   explicit yes.
    - The user reviews, then either approves, or asks for specific changes.
    - On a change request: revise the storyboard and/or asset list, show
      the updated version again. Repeat until approved — no round limit,
