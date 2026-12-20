@@ -1,0 +1,17 @@
+raw videos/
+assets/
+exports/
+references/
+*.mp4
+*.mov
+*.MOV
+*.MP4
+*.m4a
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.HEIC
+.DS_Store
