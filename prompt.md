@@ -109,6 +109,8 @@ reproducible recipe. That name is then how it gets asked for again later.
      A table alone is not enough; the user needs to watch and listen to
      the actual result before deciding.
    - Show the table and the preview cut together. Nothing is final yet.
+     Open the preview video on the user's Mac for them (`open <preview path>`),
+     so they do not have to find it in the folder. Show the table in the reply.
    - The user watches, then either approves, or asks for changes and says
      exactly what to change.
    - On a change request: update the cut list, render a new preview
@@ -159,9 +161,10 @@ reproducible recipe. That name is then how it gets asked for again later.
      flat image version, for a quick look without opening the file. Export
      it from the HTML, do not design it separately.
    - The HTML is the source of truth; the PNG is just its snapshot.
-8. **STOP — approval gate, human-in-the-loop.** Show the storyboard (open
-   the HTML, PNG snapshot alongside) and the batched asset list (including
-   SFX) together.
+8. **STOP — approval gate, human-in-the-loop.** Show the storyboard and the
+   batched asset list (including SFX) together. Open for the user on their
+   Mac, with `open <path>`: `STORYBOARD_<name>.html` and
+   `STORYBOARD_<name>.png`. List the asset and SFX candidates in the reply.
    Nothing downloads, nothing renders, past this point without an
    explicit yes.
    - The user reviews, then either approves, or asks for specific changes.
@@ -186,7 +189,10 @@ reproducible recipe. That name is then how it gets asked for again later.
      `_music` / `_no-music` pair is never overwritten. Check the output
      before export, same as any render.
 10. **Captions, metadata & learnings — mandatory, every video, no exception.**
-   Once the user approves the final edit, before export:
+   Once the user approves the final edit, before export. Show the captions
+   in the reply: the Instagram caption, the 3 titles with the pick, and the
+   description. Do not open `captions.txt`. Wait for approval of the
+   captions too.
    - **`captions.txt`**, saved in the project folder. Use SEO best
      practices, and run it through the Humanizer skill. No em dashes
      anywhere in this file.
@@ -201,6 +207,9 @@ reproducible recipe. That name is then how it gets asked for again later.
      same line goes in both: the per-video file for this project's own
      record, the global file so later sessions keep it.
 11. **Export.** Once editing, captions and learnings are done:
+    - **Final review gate.** Open the final render(s) on the user's Mac
+      (`open <path>`), and the captions file if it has not been opened yet.
+      Wait for an explicit yes before any export step below runs.
     - Create one folder inside `exports/`, named after the project (same
       name as its `raw videos/` folder, with `(edit)` dropped). Put the
       final video and `captions.txt` inside that folder together — never
