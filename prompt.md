@@ -95,9 +95,15 @@ reproducible recipe. That name is then how it gets asked for again later.
      The script defaults to `--lang ur`, so always pass `--lang` explicitly.
 4. **Clean — approval gate, human-in-the-loop.** This step always needs a
    human to watch and approve — never auto-finish it.
-   - Build a table from the draft transcript: one row per filler word, dead
-     pause, or repeated take — columns: timestamp, the line itself, cut or
-     keep, and for a repeated line, which take and why.
+   - Build a table from the draft transcript with every detail, not only the
+     final cuts. One row per item, covering all of these: best takes,
+     retakes, dead air, fillers, unnecessary pauses, cuts, removals, and
+     anything skipped on purpose. Columns: timestamp, the line itself,
+     category, decision (cut / keep / skip), recommendation, and the reason
+     for that decision. For a repeated line, name which take is kept and why.
+     Do not show only the selected cuts.
+   - Every editing decision in the table must match what the preview cut
+     actually does. If a decision is not in the table, it is not made.
    - Render a **preview cut**: the video with only the suggested cuts
      applied (a draft, not the final edit) — e.g. `<name>_preview-v1.mp4`.
      A table alone is not enough; the user needs to watch and listen to
